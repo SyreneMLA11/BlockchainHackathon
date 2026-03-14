@@ -115,6 +115,6 @@ async def deploy_strategy(strategy_id: str):
 
 @router.get("/leaderboard")
 async def get_leaderboard():
-    public = [s for s in strategies_db.values() if s.get("is_public") and s.get("backtest_result")]
+    public = [s for s in strategies_db.values() if s.get("is_public")]
     ranked = sorted(public, key=compute_score, reverse=True)
     return [{"composite_score": compute_score(s), **s} for s in ranked]
